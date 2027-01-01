@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlu-word2vec-names"
+version = "1.1.0"
+description = "Word2Vec on an IIT Jodhpur corpus and character-level name generation (NLU coursework), as a tested package."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kathan Zula" }]
+dependencies = ["numpy>=1.26", "torch>=2.2"]
+
+[project.optional-dependencies]
+word2vec = ["gensim>=4.3", "nltk>=3.8", "scikit-learn>=1.4", "matplotlib>=3.8"]
+scrape = ["beautifulsoup4>=4.12", "pypdf>=4", "wordcloud>=1.9"]
+dev = ["pytest>=8", "ruff>=0.6", "nltk>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY"]
