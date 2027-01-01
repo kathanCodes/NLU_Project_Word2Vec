@@ -48,11 +48,11 @@ In the submission, "pursues" appears in exactly one corpus line: seed sentence 5
 | Submitted notebook: RNN + Attention | ❌ | – | 6.6 %\* | 69.6 % | – | |
 | Vanilla RNN (re-run) | ✅ | 0.955 | 6.4 % | 81.4 % | 99.8 % | Charan, Urmi, Ekani, Yashiavth |
 | BLSTM (re-run) | ❌ | 0.0000 | 100.0 % | 91.0 % | 61.4 % | Ccoo, Uyyy, Vivm, Wwwwwwwa |
-| RNN + Attention (re-run) | ❌ | *pending* | *pending* | *pending* | *pending* | |
-| LSTM (causal fix) | ✅ | *pending* | *pending* | *pending* | *pending* | |
-| RNN + causal attention (fix) | ✅ | *pending* | *pending* | *pending* | *pending* | |
+| RNN + Attention (re-run) | ❌ | 0.685 | 8.2 % | 67.0 % | 100.0 % | Caleb, Urvashi, Darpan, Nachiket |
+| LSTM (causal fix) | ✅ | 0.946 | 2.6 % | 79.6 % | 99.8 % | Chandresh, Omaja, Jagdish, Zarna |
+| RNN + causal attention (fix) | ✅ | 0.962 | 7.2 % | 75.4 % | 99.6 % | Urishilla, Tanyeeakm, Gaurendraeshwar |
 
-\* The submitted novelty formula is |unique novel| / N (issue N-3). The re-runs report the share of the 500 samples that are not training names. *Plausible* is the share of samples whose every character bigram occurs in the training names. *Pending* rows come from `python scripts/name_generation.py` (1–2 h on an 8-core CPU), which writes `results/names/results.json`.
+\* The submitted novelty formula is |unique novel| / N (issue N-3). The re-runs report the share of the 500 samples that are not training names. *Plausible* is the share of samples whose every character bigram occurs in the training names. All re-run rows come from `python scripts/name_generation.py` (200 epochs, 500 samples per model; about 2 h on an 8-core CPU), which writes `results/names/results.json`.
 
 The BLSTM's "novelty" is an artefact. It trains to a loss of exactly 0 because it reads the answer, and at generation time, with no future to read, it produces strings such as "Wwwwwwwa", of which only 61 % are even bigram-plausible. The vanilla RNN is causal and well-formed, but it mostly reproduces training names (6 % novel).
 

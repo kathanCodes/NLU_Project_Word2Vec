@@ -151,18 +151,18 @@ Reading:
 | Submitted notebook: RNN + Attention | ❌ | – | 6.6 %\* | 69.6 % | – | |
 | Vanilla RNN (re-run) | ✅ | 0.955 | 6.4 % | 81.4 % | 99.8 % | Charan, Urmi, Ekani, Yashiavth |
 | BLSTM (re-run) | ❌ | 0.0000 | 100.0 % | 91.0 % | 61.4 % | Ccoo, Uyyy, Vivm, Wwwwwwwa |
-| RNN + Attention (re-run) | ❌ | *pending* | *pending* | *pending* | *pending* | |
-| LSTM (causal fix) | ✅ | *pending* | *pending* | *pending* | *pending* | |
-| RNN + causal attention (fix) | ✅ | *pending* | *pending* | *pending* | *pending* | |
+| RNN + Attention (re-run) | ❌ | 0.685 | 8.2 % | 67.0 % | 100.0 % | Caleb, Urvashi, Darpan, Nachiket |
+| LSTM (causal fix) | ✅ | 0.946 | 2.6 % | 79.6 % | 99.8 % | Chandresh, Omaja, Jagdish, Zarna |
+| RNN + causal attention (fix) | ✅ | 0.962 | 7.2 % | 75.4 % | 99.6 % | Urishilla, Tanyeeakm, Gaurendraeshwar |
 
-\* The submitted novelty formula is |unique novel| / N (issue N-3). The re-runs report the share of the 500 samples that are not training names. *Plausible* is the share of samples whose every character bigram occurs in the training names. *Pending* rows come from `python scripts/name_generation.py` (1–2 h on an 8-core CPU), which writes `results/names/results.json`.
+\* The submitted novelty formula is |unique novel| / N (issue N-3). The re-runs report the share of the 500 samples that are not training names. *Plausible* is the share of samples whose every character bigram occurs in the training names. All re-run rows come from `python scripts/name_generation.py` (200 epochs, 500 samples per model; about 2 h on an 8-core CPU), which writes `results/names/results.json`.
 
 Reading:
 
 - **N-1 confirmed by measurement.** The re-run BLSTM reaches a training loss of 0.0000, as in the submission. Its samples are 100 % "novel" but only 61.4 % bigram-plausible, against 99.8 % for the vanilla RNN, and degenerate ("Ccoo", "Wwwwwwwa"). The submitted 87.8 % novelty therefore measures leakage, not creativity.
-- The re-run RNN + attention had reached a loss of 0.70 by epoch 150, against 0.96 for the causal vanilla RNN at the end of training. This is consistent with partial future leakage through its unmasked attention (N-2). Its final metrics are pending.
+- **N-2 confirmed by measurement.** The submitted RNN + attention ends at a loss of 0.685, well below the 0.955 of the causal vanilla RNN. Masking the attention to past positions (`CausalAttentionRNN`) brings the loss back to 0.962, level with the vanilla RNN, so the gap was future leakage, not a better model. The leakage is partial: the unmasked model still generates plausible names (100 %), but its diversity is the lowest of all models (67.0 %).
 - The causal vanilla RNN is well-formed but conservative: 93.6 % of its samples are training names at temperature 0.7.
-- The causal corrections (`LSTMGenerator`, `CausalAttentionRNN`) pass the causality test. Their sample metrics are pending the full run.
+- The causal corrections (`LSTMGenerator`, `CausalAttentionRNN`) pass the causality test and produce well-formed names (99.8 % and 99.6 % plausible). The LSTM is the most conservative (2.6 % novel); causal attention is the most novel of the honest models (7.2 %), with longer compositions such as "Gaurendraeshwar". All three causal models end between 0.946 and 0.962, so at this model size the remaining loss reflects the data rather than the architecture.
 
 ## 7. Deployment
 

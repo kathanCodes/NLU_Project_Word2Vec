@@ -1,0 +1,188 @@
+{
+  "names": 10000,
+  "vocab_size": 29,
+  "epochs": 200,
+  "device": "cpu",
+  "models": {
+    "Vanilla RNN": {
+      "causal": true,
+      "parameters": 241565,
+      "final_loss": 0.9553,
+      "train_seconds": 348.0,
+      "temperature": 0.7,
+      "submitted_metrics": {
+        "novelty": 0.064,
+        "diversity": 0.814
+      },
+      "metrics": {
+        "samples": 500,
+        "diversity": 0.814,
+        "novelty": 0.064,
+        "novel_unique": 0.0786,
+        "mean_length": 8.14,
+        "plausible": 0.998
+      },
+      "examples": [
+        "Charan",
+        "Urmi",
+        "Ekani",
+        "Yashiavth",
+        "Jacob",
+        "Maneealr",
+        "Yashipreet",
+        "Lakeshirm",
+        "Lakikar",
+        "Rajanunm",
+        "Xalak",
+        "Haraham",
+        "Xavier",
+        "Neaeshs",
+        "Tareeath"
+      ]
+    },
+    "BLSTM (submitted)": {
+      "causal": false,
+      "parameters": 2386077,
+      "final_loss": 0.0,
+      "train_seconds": 3280.2,
+      "temperature": 1.0,
+      "submitted_metrics": {
+        "novelty": 0.91,
+        "diversity": 0.91
+      },
+      "metrics": {
+        "samples": 500,
+        "diversity": 0.91,
+        "novelty": 1.0,
+        "novel_unique": 1.0,
+        "mean_length": 4.166,
+        "plausible": 0.614
+      },
+      "examples": [
+        "Ccoo",
+        "Uyyy",
+        "Vivm",
+        "Llim",
+        "Wwwwwwwa",
+        "Vajj",
+        "Jikl",
+        "Zlll",
+        "Yyya",
+        "Lpoo",
+        "Qcaz",
+        "Doom",
+        "Ainm",
+        "Doon",
+        "Uchh"
+      ]
+    },
+    "RNN + Attention (submitted)": {
+      "causal": false,
+      "parameters": 249246,
+      "final_loss": 0.6849,
+      "train_seconds": 498.7,
+      "temperature": 0.7,
+      "submitted_metrics": {
+        "novelty": 0.078,
+        "diversity": 0.67
+      },
+      "metrics": {
+        "samples": 500,
+        "diversity": 0.67,
+        "novelty": 0.082,
+        "novel_unique": 0.1164,
+        "mean_length": 7.456,
+        "plausible": 1.0
+      },
+      "examples": [
+        "Caleb",
+        "Urvashi",
+        "Kartankantsh",
+        "Viairsh",
+        "Xalak",
+        "Jagvi",
+        "Taranakn",
+        "Vikikan",
+        "Lakeshikal",
+        "Rajaavl",
+        "Darpan",
+        "Ojas",
+        "Xavier",
+        "Nachiket",
+        "Gauraninsh"
+      ]
+    },
+    "LSTM (causal)": {
+      "causal": true,
+      "parameters": 932765,
+      "final_loss": 0.946,
+      "train_seconds": 1389.2,
+      "temperature": 0.7,
+      "submitted_metrics": {
+        "novelty": 0.026,
+        "diversity": 0.796
+      },
+      "metrics": {
+        "samples": 500,
+        "diversity": 0.796,
+        "novelty": 0.026,
+        "novel_unique": 0.0327,
+        "mean_length": 8.006,
+        "plausible": 0.998
+      },
+      "examples": [
+        "Charan",
+        "Urishilla",
+        "Chandresh",
+        "Omaja",
+        "Jagdish",
+        "Zarna",
+        "Tanyeeakm",
+        "Vikendrairk",
+        "Omisha",
+        "Oscar",
+        "Lakeekantn",
+        "Rajanilr",
+        "Paruramn",
+        "Jagat",
+        "Deepankant"
+      ]
+    },
+    "RNN + causal attention": {
+      "causal": true,
+      "parameters": 314525,
+      "final_loss": 0.9615,
+      "train_seconds": 490.9,
+      "temperature": 0.7,
+      "submitted_metrics": {
+        "novelty": 0.066,
+        "diversity": 0.754
+      },
+      "metrics": {
+        "samples": 500,
+        "diversity": 0.754,
+        "novelty": 0.072,
+        "novel_unique": 0.0875,
+        "mean_length": 8.13,
+        "plausible": 0.996
+      },
+      "examples": [
+        "Charan",
+        "Urishilla",
+        "Chandresh",
+        "Omaja",
+        "Jagdish",
+        "Zarna",
+        "Tanyeeakm",
+        "Vikendrajil",
+        "Omab",
+        "Ojas",
+        "Vikendrapreetk",
+        "Bhavendraalsh",
+        "Lakendraika",
+        "Gaurendraeshwar",
+        "Rahuleshutil"
+      ]
+    }
+  }
+}
