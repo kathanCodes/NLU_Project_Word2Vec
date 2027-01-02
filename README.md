@@ -137,7 +137,7 @@ Not deployed. This is an offline training and analysis project, and its output i
 ## Documentation
 
 - [SETUP.md](SETUP.md): installation, scripts and options, notebooks, troubleshooting
-- [docs/REPORT.md](docs/REPORT.md): features, issues and resolutions, industry expectations, testing, limitations
+- [docs/REPORT.md](docs/REPORT.md) ([PDF](docs/REPORT.pdf)): features, issues and resolutions, industry expectations, testing, limitations
 
 ## Licence and use
 
